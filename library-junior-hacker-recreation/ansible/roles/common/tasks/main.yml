@@ -1,0 +1,12 @@
+---
+- name: Install baseline packages
+  apt:
+    name:
+      - net-tools
+      - unzip
+      - zip
+      - nmap
+      - nfs-kernel-server
+      - openssh-server
+    state: present
+    update_cache: true

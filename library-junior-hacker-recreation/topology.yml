@@ -1,0 +1,18 @@
+name: junior-hacker-recreation
+description: >
+  Simplified junior hacker sandbox. A single target server exposes SSH and NFS.
+  Students practice basic Linux recon: nmap scanning, SSH login with default
+  credentials, SCP file retrieval, and zip password cracking.
+
+hosts:
+  - name: server
+    base_image: ubuntu:22.04
+    management_user: root
+    interfaces:
+      - network: target-switch
+        ip: 10.1.26.9
+
+networks:
+  - name: target-switch
+    cidr: 10.1.26.0/24
+    accessible_by_user: true

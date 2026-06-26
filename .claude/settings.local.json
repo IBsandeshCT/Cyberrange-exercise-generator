@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(wsl --list --verbose 2>&1)"
+    ]
+  }
+}

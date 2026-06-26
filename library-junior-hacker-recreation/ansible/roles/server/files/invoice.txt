@@ -1,0 +1,10 @@
+CONFIDENTIAL - Internal Use Only
+=================================
+
+Invoice #2019-0042
+Vendor:  Acme Supplies Ltd.
+Amount:  $14,750.00
+Date:    2019-11-15
+Project: Q4 Infrastructure Refresh
+
+Approved by: J. Smith

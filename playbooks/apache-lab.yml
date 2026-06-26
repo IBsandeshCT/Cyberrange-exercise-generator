@@ -1,0 +1,55 @@
+---
+- name: Apache XSS Lab Setup
+  hosts: targets
+  gather_facts: false
+
+  tasks:
+    - name: Wait for SSH to be available
+      wait_for_connection:
+        timeout: 30
+
+    - name: Install apache2 and PHP
+      apt:
+        name:
+          - apache2
+          - libapache2-mod-php
+        state: present
+        update_cache: true
+
+    - name: Enable apache2 mod_php
+      apache2_module:
+        name: php8.2
+        state: present
+      ignore_errors: true
+
+    - name: Start and enable apache2
+      service:
+        name: apache2
+        state: started
+        enabled: true
+
+    - name: Deploy vulnerable search.php
+      copy:
+        dest: /var/www/html/search.php
+        mode: "0644"
+        content: |
+          <?php
+          $q = isset($_GET['q']) ? $_GET['q'] : '';
+          ?>
+          <!DOCTYPE html>
+          <html>
+          <head><title>Search</title></head>
+          <body>
+            <form method="GET">
+              <input type="text" name="q" value="<?php echo $q; ?>">
+              <button type="submit">Search</button>
+            </form>
+            <p>Results for: <?php echo $q; ?></p>
+          </body>
+          </html>
+
+    - name: Plant flag
+      copy:
+        dest: /root/flag.txt
+        content: "FLAG{xss_lab_ready}\n"
+        mode: "0400"

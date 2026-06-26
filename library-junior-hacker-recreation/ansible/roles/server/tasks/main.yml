@@ -1,0 +1,74 @@
+---
+- name: Create admin user
+  user:
+    name: "{{ admin_user }}"
+    password: "{{ admin_password | password_hash('sha512') }}"
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+- name: Enable SSH password authentication
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PasswordAuthentication'
+    line: 'PasswordAuthentication yes'
+    state: present
+  notify: Reload SSH
+
+- name: Enable ChallengeResponseAuthentication
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?ChallengeResponseAuthentication'
+    line: 'ChallengeResponseAuthentication yes'
+    state: present
+  notify: Reload SSH
+
+- name: Inject /etc/hosts aliases
+  lineinfile:
+    path: /etc/hosts
+    line: "{{ item.value }} {{ item.key }}"
+    state: present
+    unsafe_writes: true
+  loop: "{{ aliases | dict2items }}"
+
+- name: Copy lure files to admin home
+  copy:
+    src: "{{ item }}"
+    dest: "/home/{{ admin_user }}/{{ item }}"
+    owner: "{{ admin_user }}"
+    group: "{{ admin_user }}"
+    mode: "0640"
+  loop: "{{ lure_files }}"
+
+- name: Create password-protected invoices zip
+  shell: >
+    zip -P {{ zip_password }} /home/{{ admin_user }}/invoices2019.zip
+    /home/{{ admin_user }}/invoice.txt
+  args:
+    creates: "/home/{{ admin_user }}/invoices2019.zip"
+
+- name: Set invoices zip ownership
+  file:
+    path: "/home/{{ admin_user }}/invoices2019.zip"
+    owner: "{{ admin_user }}"
+    group: "{{ admin_user }}"
+    mode: "0640"
+
+- name: Start NFS service
+  service:
+    name: nfs-kernel-server
+    state: started
+    enabled: true
+  ignore_errors: true
+
+- name: Plant flag
+  copy:
+    dest: /root/flag.txt
+    content: "FLAG{junior_hacker_complete}\n"
+    mode: "0400"
+
+- name: Cleanup - remove raw lure files after zipping
+  file:
+    path: "/home/{{ admin_user }}/{{ item }}"
+    state: absent
+  loop: "{{ lure_files }}"

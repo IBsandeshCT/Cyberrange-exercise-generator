@@ -1,0 +1,6 @@
+---
+- name: Reload SSH
+  service:
+    name: ssh
+    state: reloaded
+  ignore_errors: true

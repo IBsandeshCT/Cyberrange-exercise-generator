@@ -1,0 +1,17 @@
+---
+- name: Common baseline on all hosts
+  hosts: targets
+  gather_facts: false
+  tasks:
+    - name: Wait for connection
+      wait_for_connection:
+        timeout: 30
+
+  roles:
+    - common
+
+- name: Server configuration
+  hosts: targets
+  gather_facts: false
+  roles:
+    - server

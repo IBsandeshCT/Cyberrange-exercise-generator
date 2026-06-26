@@ -1,0 +1,10 @@
+---
+admin_user: admin
+admin_password: "Password1"
+zip_password: "IhateMyJob"
+
+aliases:
+  server: "10.1.26.9"
+
+lure_files:
+  - invoice.txt

@@ -1,0 +1,66 @@
+{
+  "title": "Junior Hacker Training",
+  "state": "RELEASED",
+  "estimated_duration_minutes": 30,
+  "prerequisites": [],
+  "learning_outcomes": [
+    "Use nmap to identify open ports and services",
+    "Establish an SSH connection using default credentials",
+    "Navigate the Linux file system and transfer files with SCP",
+    "Crack a zip archive password with fcrackzip"
+  ],
+  "levels": [
+    {
+      "type": "INFO_LEVEL",
+      "title": "Introduction",
+      "content": "Welcome, junior hacker. Your mission: infiltrate a target server, retrieve a sensitive archive, and crack it open. All activities are for educational purposes only. Unauthorized use of these techniques outside this lab is illegal.",
+      "estimated_time_minutes": 2
+    },
+    {
+      "type": "ACCESS_LEVEL",
+      "title": "Connect to the Environment",
+      "content": "Connect to the lab environment. Your starting machine is the attacker box. Login credentials: user / Password123.",
+      "estimated_time_minutes": 2
+    },
+    {
+      "type": "TRAINING_LEVEL",
+      "title": "Scan the Network",
+      "content": "Use nmap to scan the target subnet (10.1.26.0/24). Identify the server IP and the services it exposes. What port does the NFS service listen on?",
+      "hint": "Try: nmap -sV 10.1.26.0/24",
+      "answer": "2049",
+      "estimated_time_minutes": 5
+    },
+    {
+      "type": "TRAINING_LEVEL",
+      "title": "Log in via SSH",
+      "content": "The server is running SSH with default credentials. Log in as the admin user. What command do you use?",
+      "hint": "Try common passwords: Password1, admin, 123456",
+      "answer": "ssh admin@10.1.26.9",
+      "estimated_time_minutes": 5
+    },
+    {
+      "type": "TRAINING_LEVEL",
+      "title": "Retrieve the Archive",
+      "content": "Browse admin's home directory. Copy the encrypted zip archive to your attacker machine using SCP. What is the name of the file?",
+      "hint": "ls -la ~ and then scp admin@10.1.26.9:~/invoices2019.zip .",
+      "answer": "invoices2019.zip",
+      "estimated_time_minutes": 5
+    },
+    {
+      "type": "TRAINING_LEVEL",
+      "title": "Crack the Password",
+      "content": "The zip is password-protected. Use fcrackzip with the fasttrack wordlist to crack it. What is the password?",
+      "hint": "fcrackzip -u -D -p /usr/share/wordlists/fasttrack.txt invoices2019.zip",
+      "answer": "IhateMyJob",
+      "estimated_time_minutes": 8
+    },
+    {
+      "type": "TRAINING_LEVEL",
+      "title": "Lock the Admin Out",
+      "content": "Change the admin's password on the server to prevent further access. What command do you run on the server?",
+      "hint": "You are logged in as admin via SSH",
+      "answer": "passwd admin",
+      "estimated_time_minutes": 3
+    }
+  ]
+}
